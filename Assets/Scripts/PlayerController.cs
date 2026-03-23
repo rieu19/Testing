@@ -10,6 +10,9 @@ public class PlayerController : MonoBehaviour
     private Vector2 movementInput;
     private Vector2 jumpInput;
 
+    public Transform firePoint;
+    public GameObject bulletPrefab;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -17,11 +20,10 @@ public class PlayerController : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
-    {
-       rig.linearVelocity = new Vector2(movementInput.x * speed, rig.linearVelocity.y);
-       //rig.linearVelocity = new Vector2(jumpInput.x, rig.linearVelocity.y * speed);
 
+    private void FixedUpdate()
+    {
+        rig.linearVelocity = new Vector2(movementInput.x * speed, rig.linearVelocity.y);
     }
 
     void OnMove(InputValue value)
@@ -54,6 +56,12 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    
+    void OnFire(InputValue value)
+    {
+        if (value.isPressed)
+        {
+            Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+        }
+    }
 
 }
